@@ -31,7 +31,7 @@ const stages = [
   },
   {
     folder: "FOLDER6",
-    prefix: "Uruli_pouring_milk_into_packaging_3cab7ebe-",
+    prefix: "Uruli_pouring_milk_into_packaging_1427a8a8 (1)-",
     count: 117,
     title: "Milk into packaging",
   },
@@ -56,7 +56,6 @@ const originalFrames = [];
 const timelineEntries = [];
 const timelineScrollDistances = [];
 const timelineCumulativeDistances = [];
-const boundaryCrossfadeFrames = 12;
 const pixelsPerFrame = 5;
 const holdDistance = 900;
 
@@ -72,38 +71,14 @@ function frameUrl(stage, index, folder = selectedFolder) {
 }
 
 function buildTimeline() {
-  const addTimelineEntry = (entry) => {
-    timelineEntries.push(entry);
-    const stageIndex = originalFrames[entry.sourceA].stageIndex;
-    const scrollDistance = stageIndex === 0
-      ? 5.5
-      : stageIndex === stages.length - 1
-        ? 6.5
-        : 5;
-    timelineScrollDistances.push(scrollDistance);
+  originalFrames.forEach((_, index) => {
+    timelineEntries.push({ sourceA: index, sourceB: index, alpha: 0 });
+    timelineScrollDistances.push(pixelsPerFrame);
     const previousDistance = timelineCumulativeDistances.length
       ? timelineCumulativeDistances[timelineCumulativeDistances.length - 1]
       : 0;
-    timelineCumulativeDistances.push(previousDistance + scrollDistance);
-  };
-  let originalIndex = 0;
-  while (originalIndex < originalFrames.length) {
-    addTimelineEntry({ sourceA: originalIndex, sourceB: originalIndex, alpha: 0 });
-    const frame = originalFrames[originalIndex];
-    const isFolderEnd = frame.index === frame.stage.count - 1;
-    if (isFolderEnd && originalIndex < originalFrames.length - 1) {
-      for (let crossfadeIndex = 1; crossfadeIndex <= boundaryCrossfadeFrames; crossfadeIndex += 1) {
-        addTimelineEntry({
-          sourceA: originalIndex,
-          sourceB: originalIndex + 1,
-          alpha: crossfadeIndex / boundaryCrossfadeFrames,
-        });
-      }
-      originalIndex += 1;
-    } else {
-      originalIndex += 1;
-    }
-  }
+    timelineCumulativeDistances.push(previousDistance + pixelsPerFrame);
+  });
   const totalAnimationDistance = timelineCumulativeDistances[timelineCumulativeDistances.length - 1];
   timeline.style.height = `${totalAnimationDistance + holdDistance + window.innerHeight}px`;
 }

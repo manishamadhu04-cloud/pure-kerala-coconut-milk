@@ -106,6 +106,7 @@ body {
   align-items: flex-start;
   width: max-content;
   max-width: calc(100vw - clamp(1.25rem, 6vw, 6.5rem) - 1.25rem);
+  padding-top: 1.25rem;
   overflow: visible;
   color: #224614;
   opacity: 1;
@@ -128,20 +129,28 @@ body {
 }
 
 .final-brand span {
+  width: min(34rem, calc(100vw - 2.5rem));
   margin-top: 1.35rem;
   color: #224614;
   font-size: clamp(0.72rem, 1.05vw, 1rem);
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  line-height: 1.6;
-  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.55;
+}
+
+.final-eyebrow {
+  margin: 0 0 0.55rem;
+  color: #224614;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
 .final-logo {
-  position: absolute;
   z-index: 6;
-  top: clamp(1.15rem, 2.7vw, 2.15rem);
-  left: clamp(1.25rem, 3vw, 2.5rem);
+  flex: 0 0 auto;
   opacity: 1;
   clip-path: inset(0 100% 0 0);
   pointer-events: none;
@@ -159,17 +168,21 @@ body {
   position: absolute;
   z-index: 6;
   top: clamp(1.15rem, 2.7vw, 2.15rem);
-  left: 50%;
-  right: auto;
+  left: clamp(1.25rem, 4.45vw, 5rem);
+  right: clamp(1.25rem, 4vw, 3rem);
   display: flex;
   align-items: center;
+  justify-content: space-between;
   height: clamp(3.8rem, 6vw, 5rem);
-  gap: clamp(0.8rem, 1.8vw, 1.75rem);
-  transform: translateX(-50%);
+  transform: none;
   opacity: 1;
   clip-path: inset(0 0 0 100%);
   pointer-events: none;
   will-change: clip-path;
+}
+
+.final-nav-menu {
+  display: contents;
 }
 
 .final-nav-links {
@@ -192,31 +205,49 @@ body {
   white-space: nowrap;
 }
 
+.final-nav .final-buy-now {
+  display: inline-flex;
+  min-height: 2.45rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0.65rem 1.15rem;
+  background: #224614;
+  color: #FFFFFF;
+  font-size: clamp(0.55rem, 0.72vw, 0.68rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  transition: background-color 0.22s ease, transform 0.22s ease;
+}
+
+.final-nav .final-buy-now:hover {
+  background: #17380F;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
 @keyframes arrowMove {
   0%, 100% { transform: scaleY(0.45); opacity: 0.45; }
   50% { transform: scaleY(1); opacity: 1; }
 }
 
 @media (max-width: 700px) {
-  .final-logo {
-    left: 1.25rem;
-  }
+  .final-logo { margin-left: -1rem; }
 
   .final-logo img {
     width: clamp(5rem, 22vw, 6.75rem);
   }
 
   .final-nav {
-    left: 50%;
-    right: auto;
-    width: 2.75rem;
+    left: 1.25rem;
+    right: 1.25rem;
     height: 3.8rem;
-    gap: 0;
-    transform: translateX(-50%);
+    transform: none;
   }
 
   .final-nav-toggle {
     display: flex;
+    flex: 0 0 auto;
     flex-direction: column;
     align-items: center;
     justify-content: center;
@@ -248,27 +279,33 @@ body {
     transform: translateY(-0.31rem) rotate(-45deg);
   }
 
-  .final-nav-links {
+  .final-nav-menu {
     position: absolute;
     top: 3.25rem;
-    left: 50%;
     display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
+    right: 0;
     width: 10.5rem;
     padding: 0.7rem 0;
     background: rgba(241, 229, 206, 0.96);
     opacity: 0;
     visibility: hidden;
-    transform: translate(-50%, -0.35rem);
+    transform: translateY(-0.35rem);
     transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
   }
 
-  .final-nav.is-open .final-nav-links {
+  .final-nav.is-open .final-nav-menu {
     opacity: 1;
     visibility: visible;
-    transform: translate(-50%, 0);
+    transform: translateY(0);
+  }
+
+  .final-nav-links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
   }
 
   .final-nav-links a {
@@ -282,6 +319,7 @@ body {
     top: 50%;
     width: max-content;
     max-width: calc(100vw - 2.5rem);
+    padding-top: 2rem;
   }
 
   .final-brand strong {
@@ -291,6 +329,20 @@ body {
   .final-brand span {
     max-width: 12rem;
     font-size: 0.62rem;
+  }
+
+  .final-eyebrow {
+    margin-bottom: 0.4rem;
+    font-size: 0.5rem;
+    letter-spacing: 0.16em;
+  }
+
+  .final-nav-menu .final-buy-now {
+    min-height: 2.3rem;
+    margin: 0.45rem 1rem 0.5rem;
+    padding: 0.65rem 0.8rem;
+    font-size: 0.48rem;
+    text-align: center;
   }
 }
 
@@ -357,7 +409,6 @@ body {
   width: 100%;
   height: 100%;
   max-height: clamp(34rem, 62vw, 48rem);
-  box-shadow: inset 0 0 0 1px rgba(35, 75, 50, 0.55);
   object-fit: contain;
   background: #f1e5ce;
 }
@@ -388,19 +439,35 @@ body {
 .product-card { background: #f1e5ce; }
 
 .product-image {
+  --product-image-scale: 1;
+  --product-image-hover-scale: 1.025;
   overflow: hidden;
   aspect-ratio: 4 / 3;
   background: #f1e5ce;
+}
+
+.product-image--oil-bottle {
+  --product-image-scale: 0.858;
+  --product-image-hover-scale: 0.88;
+}
+
+.product-image--milk-carton {
+  --product-image-scale: 0.882;
+  --product-image-hover-scale: 0.904;
 }
 
 .product-image img {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  transform: scale(var(--product-image-scale));
   transition: transform 0.38s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
-.product-card:hover .product-image img { transform: scale(1.025); }
+.product-image--oil-bottle img,
+.product-image--milk-carton img { transform-origin: center bottom; }
+
+.product-card:hover .product-image img { transform: scale(var(--product-image-hover-scale)); }
 
 .product-content { padding: clamp(1.5rem, 3vw, 3rem); }
 
