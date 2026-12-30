@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coconut to Oil — COCONUT STORY</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main id="sequence">
+      <section class="timeline" aria-label="Continuous coconut milk production timeline">
+        <div class="timeline-sticky">
+          <canvas id="sequence-canvas" aria-label="Coconut milk production animation"></canvas>
+          <div class="timeline-progress"><span></span></div>
+          <div class="scroll-indicator" aria-hidden="true">
+            <span>SCROLL DOWN</span>
+            <i></i>
+          </div>
+          <div class="final-brand" aria-label="PURE KERALA Nature's Goodness in Every Drop">
+            <strong>PURE KERALA</strong>
+            <span>Nature's Goodness in Every Drop</span>
+          </div>
+          <div class="final-logo" aria-label="Pure Kerala">
+            <img src="image 614 transparent.png" alt="Pure Kerala" />
+          </div>
+          <nav class="final-nav" aria-label="Final animation navigation">
+            <button class="final-nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+              <span></span><span></span><span></span>
+            </button>
+            <div class="final-nav-links">
+              <a href="#sequence">Home</a>
+              <a href="#about">About Us</a>
+              <a href="#products">Products</a>
+              <a href="#contact">Contact Us</a>
+            </div>
+          </nav>
+        </div>
+      </section>
+    </main>
+
+    <section class="about section" id="about">
+      <div class="section-kicker">About us</div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <h2>Rooted in<br />coconut.</h2>
+          <p class="lead">COCONUT STORY brings the natural richness of Kerala coconut milk to a considered, modern experience.</p>
+          <p>Our brand is shaped by a simple belief: coconut milk should feel honest, fresh and deeply connected to its origin. From carefully selected coconuts to the smooth milk they yield, every part of the story celebrates the ingredient’s natural character.</p>
+          <p>We honour traditional Kerala coconut knowledge while presenting it with clarity, care and a premium contemporary sensibility.</p>
+        </div>
+        <div class="about-image">
+          <img src="image 613.png" alt="Coconut milk pouring from a fresh coconut" />
+        </div>
+      </div>
+    </section>
+
+    <section class="products section" id="products">
+      <div class="section-kicker">Our products</div>
+      <div class="section-heading">
+        <h2>Coconut-based<br />essentials.</h2>
+        <p>Explore coconut products connected to our production story. Detailed specifications and availability can be confirmed directly with us.</p>
+      </div>
+      <div class="product-grid">
+        <article class="product-card">
+          <div class="product-image">
+            <img src="Pure Kerala Coconut Milk Bottle on Wooden Plate.png" alt="Pure Kerala coconut milk bottle on a wooden plate" />
+          </div>
+          <div class="product-content">
+            <span class="product-type">Coconut-based product</span>
+            <h3>Coconut Milk Bottle</h3>
+            <p>Pure Kerala coconut milk in a bottle.</p>
+            <small>Product details available on request.</small>
+          </div>
+        </article>
+        <article class="product-card">
+          <div class="product-image">
+            <img src="Pure Kerala Coconut Oil Bottle.png" alt="Pure Kerala coconut oil bottle" />
+          </div>
+          <div class="product-content">
+            <span class="product-type">Coconut-based product</span>
+            <h3>Coconut Oil Bottle</h3>
+            <p>Pure Kerala virgin coconut oil in a bottle.</p>
+            <small>Product details available on request.</small>
+          </div>
+        </article>
+        <article class="product-card">
+          <div class="product-image">
+            <img src="PureKerala Coconut Milk Carton.png" alt="Pure Kerala coconut milk carton" />
+          </div>
+          <div class="product-content">
+            <span class="product-type">Coconut-based product</span>
+            <h3>Coconut Milk Carton</h3>
+            <p>Pure Kerala coconut milk in a carton.</p>
+            <small>Product details available on request.</small>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact section" id="contact">
+      <div class="contact-grid">
+        <div>
+          <div class="section-kicker">Contact us</div>
+          <h2>Let’s start a<br />conversation.</h2>
+          <p>Welcome to COCONUT STORY. Send us a message about our coconut production process or product enquiries.</p>
+          <p class="contact-note">Phone, email and address details are not present in the existing project files.</p>
+        </div>
+        <form id="contact-form" novalidate>
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required />
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required />
+          <label for="subject">Subject</label>
+          <input id="subject" name="subject" type="text" required />
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+          <button type="submit">Send message</button>
+          <p id="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-brand">
+        <a class="brand" href="#sequence">COCONUT <span>STORY</span></a>
+        <p>A natural coconut journey — from the first fall to the final pour.</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <a href="#about">About Us</a>
+        <a href="#products">Products</a>
+        <a href="#contact">Contact Us</a>
+      </nav>
+      <div class="copyright">© 2026 COCONUT STORY. All rights reserved.</div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
